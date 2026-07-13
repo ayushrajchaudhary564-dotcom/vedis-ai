@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Vedis AI — Premium Assistant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* THUNDERING & SPLASH ANIMATIONS */
+    @keyframes lightningFlash {
+      0%, 100% { background: #0b0c0e; filter: brightness(1); }
+      10%, 14% { background: #1a1c23; filter: brightness(2.5) blur(1px); box-shadow: 0 0 100px rgba(245, 158, 11, 0.2); }
+      12% { background: #0b0c0e; filter: brightness(0.8); }
+      20%, 22% { background: #252936; filter: brightness(3); box-shadow: 0 0 150px rgba(245, 158, 11, 0.4); }
+      24% { background: #0b0c0e; filter: brightness(1); }
+    }
+    @keyframes logoGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(245, 158, 11, 0.4)); }
+      11%, 21% { transform: scale(1.12); filter: drop-shadow(0 0 50px rgba(245, 158, 11, 1)) invert(0.1); }
+    }
+    .animate-thunder { animation: lightningFlash 2s cubic-bezier(0.25, 1, 0.5, 1) infinite; }
+    .animate-logo-glow { animation: logoGlow 2s ease-in-out infinite; }
+    
+    /* MAIN INTERFACE ENTRANCE */
+    @keyframes pageEntrance {
+      0% { opacity: 0; transform: scale(0.97) translateY(30px); filter: blur(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    }
+    .animate-entrance { animation: pageEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0c0e; }
+    ::-webkit-scrollbar-thumb { background: #22252d; border-radius: 9999px; }
+
+    /* CSS FIX FOR MOBILE CHAT CONTENT WRAPPING */
+    .mood-grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    @media (max-width: 640px) {
+      .mood-grid-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+    }
+
+    // SPLASH SCREEN TIMER (Stops after exactly 2 seconds)
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const splash = document.getElementById('thundering-splash');
+        const mainContent = document.getElementById('main-interface');
+        
+        // Smoothly fade out splash
+        splash.style.transition = 'opacity 0.5s ease, filter 0.5s ease';
+        splash.style.opacity = '0';
+        splash.style.filter = 'blur(20px)';
+        
+        setTimeout(() => {
+          splash.remove(); // Remove from DOM completely
+          mainContent.classList.remove('hidden'); // Show main AI dashboard
+        }, 500);
+      }, 2000); // 2000ms = 2 Seconds
+    });
+  </script>
+</head>
+<body class="bg-[#0b0c0e] text-gray-200 font-sans h-[100dvh] w-screen flex overflow-hidden relative selection:bg-amber-500/30">
+
+  <!-- ⚡ THUNDERING SPLASH SCREEN (Visible for 2 Seconds) -->
+  <div id="thundering-splash" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0b0c0e] animate-thunder">
+    <div class="text-center space-y-6">
+      <!-- Thundering Logo Box -->
+      <div class="w-24 h-24 md:w-28 md:h-28 bg-gradient-to-tr from-amber-600 to-amber-400 rounded-2xl flex items-center justify-center font-black text-black text-5xl md:text-6xl shadow-2xl animate-logo-glow border border-amber-300/20 select-none">
+        V
+      </div>
+      <!-- Text Indicator -->
+      <div class="space-y-1.5">
+        <h1 class="text-2xl md:text-3xl font-black text-amber-500 tracking-wider uppercase">Vedis AI</h1>
+        <p class="text-[10px] md:text-xs text-gray-400 font-bold tracking-[0.3em] uppercase opacity-80">Omni Intelligence Core</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN INTERFACE MAIN BODY -->
+  <div id="main-interface" class="hidden w-full h-full flex overflow-hidden">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <div id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-[#13151a] flex flex-col justify-between border-r border-[#22252d] transform -translate-x-full transition-transform duration-300 md:relative md:translate-x-0">
+      <div>
+        <div class="p-5 flex items-center justify-between border-b border-[#22252d]">
+          <div class="flex items-center gap-3.5">
+            <div class="w-10 h-10 bg-gradient-to-tr from-amber-600 to-amber-400 rounded-xl flex items-center justify-center font-black text-black text-2xl shadow-md">V</div>
+            <div class="flex flex-col">
+              <span class="font-extrabold text-lg text-amber-500 tracking-wide leading-none">Vedis AI</span>
+              <span class="text-[10px] text-gray-500 font-bold tracking-widest mt-1">OMNI INTELLIGENCE</span>
+            </div>
+          </div>
+          <button onclick="toggleSidebar()" class="md:hidden text-gray-400 hover:text-white p-1 rounded-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+
+        <div class="p-4">
+          <button onclick="window.location.reload()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-black font-bold py-3 px-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2 text-sm tracking-wide">
+            <span>+</span> New Session Chat
+          </button>
+        </div>
+
+        <!-- ABOUT US & SOCIAL INFO -->
+        <div class="px-5 py-4 border-t border-[#22252d]/60 mt-2 space-y-3">
+          <div class="text-xs font-bold text-gray-500 uppercase tracking-widest">About Us & Dev</div>
+          <div class="space-y-2.5 bg-[#0b0c0e]/60 p-3.5 rounded-xl border border-[#22252d]/50 shadow-inner">
+            <p class="text-xs text-gray-400 font-medium flex items-center gap-2">
+              <span>📸 Insta:</span> 
+              <a href="https://instagram.com/its_ayuxh_07" target="_blank" class="text-amber-500 hover:underline font-semibold">@its_ayuxh_07</a>
+            </p>
+            <p class="text-[11px] text-gray-400 font-medium block truncate">
+              <span>✉️ Email:</span> 
+              <span class="text-amber-500 select-all font-semibold">ayushrajchaudhary564@gmail.com</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- OPINION SUBMISSION BOX -->
+      <div class="p-4 border-t border-[#22252d] bg-[#0f1013] space-y-4">
+        <div class="space-y-2">
+          <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider block">Share Your Opinion</label>
+          <div class="flex gap-2">
+            <input type="text" id="opinion-input" placeholder="What should we add next?..." class="w-full bg-[#16191f] border border-[#22252d] text-xs p-2.5 rounded-xl text-gray-300 focus:outline-none focus:border-amber-500/40" />
+            <button id="opinion-submit-btn" class="bg-amber-500 text-black font-extrabold px-3 rounded-xl text-xs hover:bg-amber-600 transition">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CHAT WINDOW -->
+    <div class="flex-1 flex flex-col h-full bg-[#0b0c0e] overflow-hidden w-full animate-entrance">
+      <div class="h-16 border-b border-[#22252d] flex items-center px-4 md:px-6 bg-[#0b0c0e]/80 backdrop-blur-md shrink-0 z-40">
+        <button onclick="toggleSidebar()" class="md:hidden text-gray-400 hover:text-white mr-3 p-1.5 rounded-lg hover:bg-[#13151a]">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+        </button>
+        <span class="bg-amber-950/50 text-amber-500 text-[11px] md:text-xs font-bold px-3 py-1.5 rounded-full border border-amber-500/30 tracking-wide truncate">Vedis Omni-Core Model Connected</span>
+      </div>
+
+      <!-- CHAT SCREEN CONTENT AREA -->
+      <div id="chat-screen" class="flex-1 overflow-y-auto p-4 md:p-8 space-y-6 md:space-y-8">
+        
+        <!-- HORIZONTAL MOOD PANEL -->
+        <div id="mood-section" class="max-w-3xl mx-auto space-y-3 my-1">
+          <h3 class="text-center text-[10px] md:text-xs font-bold text-gray-400 tracking-widest uppercase">What's in your mood?</h3>
+          <div class="mood-grid-container">
+            <button class="mood-opt-btn bg-[#13151a] hover:bg-[#1c1f27] border border-[#22252d] hover:border-amber-500/40 p-2.5 md:p-3 rounded-xl text-center transition group shadow-md" data-prompt="Let's do a deep study/academic revision session right now!">
+              <div class="text-lg mb-1">📚</div><p class="text-[10px] md:text-[11px] font-bold text-gray-300 group-hover:text-amber-500">Study</p>
+            </button>
+            <button class="mood-opt-btn bg-[#13151a] hover:bg-[#1c1f27] border border-[#22252d] hover:border-amber-500/40 p-2.5 md:p-3 rounded-xl text-center transition group shadow-md" data-prompt="Let's play an interactive text-based adventure game or a riddle session!">
+              <div class="text-lg mb-1">🎮</div><p class="text-[10px] md:text-[11px] font-bold text-gray-300 group-hover:text-amber-500">Gaming</p>
+            </button>
+            <button class="mood-opt-btn bg-[#13151a] hover:bg-[#1c1f27] border border-[#22252d] hover:border-amber-500/40 p-2.5 md:p-3 rounded-xl text-center transition group shadow-md" data-prompt="Give me an advanced coding problem or frontend UI components task to build!">
+              <div class="text-lg mb-1">💻</div><p class="text-[10px] md:text-[11px] font-bold text-gray-300 group-hover:text-amber-500">Web Dev</p>
+            </button>
+            <button class="mood-opt-btn bg-[#13151a] hover:bg-[#1c1f27] border border-[#22252d] hover:border-amber-500/40 p-2.5 md:p-3 rounded-xl text-center transition group shadow-md" data-prompt="Let's pass the time with a casual chat or tell me some interesting facts.">
+              <div class="text-lg mb-1">💬</div><p class="text-[10px] md:text-[11px] font-bold text-gray-300 group-hover:text-amber-500">Random</p>
+            </button>
+            <button class="mood-opt-btn bg-[#13151a] hover:bg-[#1c1f27] border border-[#22252d] hover:border-amber-500/40 p-2.5 md:p-3 rounded-xl text-center transition group shadow-md" data-prompt="Surprise me with something creative, productive, or motivational.">
+              <div class="text-lg mb-1">🚀</div><p class="text-[10px] md:text-[11px] font-bold text-gray-300 group-hover:text-amber-500">Creative</p>
+            </button>
+            <!-- ⚡ 6th OPTION: IMAGE GENERATION -->
+            <button id="img-mode-toggle" class="bg-[#13151a] hover:bg-amber-950/20 border border-[#22252d] hover:border-amber-500/50 p-2.5 md:p-3 rounded-xl text-center transition group shadow-md relative overflow-hidden">
+              <div class="text-lg mb-1">🎨</div>
+              <p id="img-status-txt" class="text-[10px] md:text-[11px] font-bold text-amber-500">Image Gen</p>
+              <div class="absolute top-1 right-1 w-1.5 h-1.5 bg-amber-500 rounded-full animate-ping"></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex gap-3 md:gap-4 max-w-3xl mx-auto items-start bg-[#13151a]/40 border border-[#22252d]/50 p-4 md:p-5 rounded-2xl shadow-xl">
+          <div class="w-9 h-9 bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl flex items-center justify-center font-black text-black shrink-0 shadow-md">V</div>
+          <div class="flex-1 space-y-1 overflow-hidden">
+            <h3 class="text-sm font-bold text-amber-500 tracking-wide">Vedis Server Init</h3>
+            <p class="text-xs md:text-sm text-gray-300 leading-relaxed">Pranam! Main hoon <strong class="text-amber-400">Deep AI</strong>. Kisi bhi option ko select karein ya neeche direct box me apna question put up karein! <br><span class="text-amber-500 font-bold">💡 Tip:</span> 6th option <strong>"Image Gen"</strong> par click karke aap direct image generate kar sakte hain!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STICKY FOOTER INPUT BAR (Responsive for all Mobile Keyboards) -->
+      <div class="p-3 md:p-5 border-t border-[#22252d] bg-[#0b0c0e] shrink-0 pb-safe-bottom z-50 sticky bottom-0 left-0 right-0">
+        <div class="max-w-3xl mx-auto">
+          <div class="flex flex-col bg-[#13151a] border border-[#22252d] rounded-2xl shadow-2xl focus-within:border-amber-500/40 transition overflow-hidden">
+            <div id="image-preview-badge" class="hidden bg-amber-950/20 border-b border-[#22252d] px-4 py-2 text-xs text-amber-400 flex items-center justify-between">
+              <span>🖼️ Image Ready to Process</span>
+              <button id="clear-image-btn" class="text-gray-500 hover:text-red-400 font-bold">Remove</button>
+            </div>
+            
+            <!-- 🎨 IMAGE MODE ACTIVE TOP BADGE -->
+            <div id="image-gen-active-badge" class="hidden bg-amber-500/10 border-b border-[#22252d] px-4 py-1.5 text-[11px] md:text-xs text-amber-500 font-bold flex items-center gap-2">
+              <span class="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></span>
+              Image Generation Mode Active!
+            </div>
+
+            <div class="flex items-center px-3 py-2.5 md:py-3.5">
+              <label for="image-upload" class="cursor-pointer text-gray-400 hover:text-amber-500 mr-1.5 shrink-0 transition p-1.5 rounded-xl hover:bg-[#1c1f27]">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-5 h-5 md:w-6 md:h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 00.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 00.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
+              </label>
+              <input type="file" id="image-upload" accept="image/*" class="hidden" />
+
+              <button id="mic-btn" class="text-gray-400 hover:text-amber-500 mr-2 shrink-0 transition p-1.5 rounded-xl hover:bg-[#1c1f27]">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-5 h-5 md:w-6 md:h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3z" /></svg>
+              </button>
+
+              <input type="text" id="user-input" placeholder="Vedis AI se apna sawal poochiye..." class="w-full bg-transparent text-gray-100 placeholder-gray-500 focus:outline-none text-xs md:text-base font-medium" autocomplete="off" />
+              
+              <button id="send-btn" class="ml-2 text-amber-500 hover:text-amber-400 shrink-0 transition p-1.5 md:p-2 bg-amber-500/5 rounded-xl border border-amber-500/10">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 md:w-5 md:h-5"><path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
